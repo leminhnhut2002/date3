@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Đếm Ngày Yêu ❤️</title>
+    
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#ff4d6d">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Đếm Ngày Yêu">
+    <link rel="apple-touch-icon" href="assets/icon-192.png">
+    
+    <!-- Manifest -->
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- Styles & Icons -->
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Screen 1: Passcode -->
+    <div id="passcodeScreen" class="screen active">
+        <div class="container">
+            <div class="heart-animation">
+                <div class="heart">❤️</div>
+            </div>
+            
+            <h1 class="app-title">Đếm Ngày Yêu</h1>
+            <p class="app-subtitle">Nhập mã riêng tư của chúng mình</p>
+            
+            <div class="passcode-display">
+                <div class="passcode-dots">
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                </div>
+                <div class="passcode-text" id="passcodeText"></div>
+            </div>
+            
+            <div class="keypad">
+                <div class="row">
+                    <button class="key" data-key="1">1</button>
+                    <button class="key" data-key="2">2</button>
+                    <button class="key" data-key="3">3</button>
+                </div>
+                <div class="row">
+                    <button class="key" data-key="4">4</button>
+                    <button class="key" data-key="5">5</button>
+                    <button class="key" data-key="6">6</button>
+                </div>
+                <div class="row">
+                    <button class="key" data-key="7">7</button>
+                    <button class="key" data-key="8">8</button>
+                    <button class="key" data-key="9">9</button>
+                </div>
+                <div class="row">
+                    <button class="key" id="clearBtn"><i class="fas fa-backspace"></i></button>
+                    <button class="key" data-key="0">0</button>
+                    <button class="key" id="submitBtn"><i class="fas fa-heart"></i></button>
+                </div>
+            </div>
+            
+            <div class="hint">
+                <i class="fas fa-lightbulb"></i> Gợi ý: Ngày bắt đầu (DDMMYYYY)
+            </div>
+            
+            <p class="error" id="passcodeError"></p>
+            
+            <div class="install-prompt" id="installPrompt">
+                <p><i class="fas fa-mobile-alt"></i> Cài đặt ứng dụng để sử dụng offline</p>
+                <button id="installBtn">Cài đặt App</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Screen 2: Main App -->
+    <div id="mainScreen" class="screen">
+        <header class="app-header">
+            <button id="menuBtn" class="icon-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <h1>Đếm Ngày Yêu ❤️</h1>
+            <button id="lockBtn" class="icon-btn">
+                <i class="fas fa-lock"></i>
+            </button>
+        </header>
+
+        <main class="main-content">
+            <!-- Couple Photos -->
+            <div class="photos-section">
+                <div class="photo-container">
+                    <div class="photo-frame" id="photo1">
+                        <img src="assets/default-avatar.png" alt="Người 1" class="avatar" id="avatar1">
+                        <div class="photo-overlay">
+                            <label for="upload1" class="upload-btn">
+                                <i class="fas fa-camera"></i>
+                            </label>
+                            <input type="file" id="upload1" class="file-input" accept="image/*">
+                        </div>
+                        <input type="text" class="name-input" id="name1" placeholder="Tên bạn">
+                    </div>
+                </div>
+                
+                <div class="heart-divider">
+                    <i class="fas fa-heart"></i>
+                    <i class="fas fa-heart"></i>
+                    <i class="fas fa-heart"></i>
+                </div>
+                
+                <div class="photo-container">
+                    <div class="photo-frame" id="photo2">
+                        <img src="assets/default-avatar.png" alt="Người 2" class="avatar" id="avatar2">
+                        <div class="photo-overlay">
+                            <label for="upload2" class="upload-btn">
+                                <i class="fas fa-camera"></i>
+                            </label>
+                            <input type="file" id="upload2" class="file-input" accept="image/*">
+                        </div>
+                        <input type="text" class="name-input" id="name2" placeholder="Tên người ấy">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Date Selection -->
+            <div class="date-section">
+                <h2><i class="far fa-calendar-alt"></i> Ngày bắt đầu</h2>
+                <div class="date-input-group">
+                    <input type="date" id="startDate" class="date-input">
+                    <button id="todayBtn" class="date-btn">Hôm nay</button>
+                </div>
+            </div>
+
+            <!-- Counter Display -->
+            <div class="counter-section">
+                <div class="counter-card">
+                    <div class="counter-number" id="totalDays">0</div>
+                    <div class="counter-label">Ngày yêu nhau</div>
+                </div>
+                
+                <div class="counter-details">
+                    <div class="detail-box">
+                        <div class="detail-number" id="years">0</div>
+                        <div class="detail-label">Năm</div>
+                    </div>
+                    <div class="detail-box">
+                        <div class="detail-number" id="months">0</div>
+                        <div class="detail-label">Tháng</div>
+                    </div>
+                    <div class="detail-box">
+                        <div class="detail-number" id="weeks">0</div>
+                        <div class="detail-label">Tuần</div>
+                    </div>
+                </div>
+                
+                <div class="love-message" id="loveMessage">
+                    Chúc mừng ngày yêu nhau!
+                </div>
+            </div>
+
+            <!-- Memory Button -->
+            <button id="memoryBtn" class="memory-btn">
+                <i class="fas fa-book-heart"></i> Kỷ niệm đặc biệt
+            </button>
+
+            <!-- Save/Load Buttons -->
+            <div class="action-buttons">
+                <button id="saveBtn" class="action-btn save">
+                    <i class="fas fa-save"></i> Lưu thông tin
+                </button>
+                <button id="loadBtn" class="action-btn load">
+                    <i class="fas fa-folder-open"></i> Tải thông tin
+                </button>
+            </div>
+        </main>
+
+        <!-- Side Menu -->
+        <div id="sideMenu" class="side-menu">
+            <div class="menu-header">
+                <h3>Cài đặt</h3>
+                <button id="closeMenuBtn" class="icon-btn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="menu-content">
+                <div class="menu-item">
+                    <i class="fas fa-palette"></i>
+                    <span>Chủ đề</span>
+                    <select id="themeSelect">
+                        <option value="default">Mặc định</option>
+                        <option value="dark">Tối</option>
+                        <option value="romantic">Lãng mạn</option>
+                    </select>
+                </div>
+                <div class="menu-item">
+                    <i class="fas fa-bell"></i>
+                    <span>Nhắc nhở hàng ngày</span>
+                    <label class="switch">
+                        <input type="checkbox" id="notificationToggle">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div class="menu-item">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Đổi mật khẩu</span>
+                    <button id="changePassBtn" class="small-btn">Đổi</button>
+                </div>
+                <div class="menu-item">
+                    <i class="fas fa-trash-alt"></i>
+                    <span>Xóa dữ liệu</span>
+                    <button id="clearDataBtn" class="small-btn danger">Xóa</button>
+                </div>
+                <div class="menu-item">
+                    <i class="fas fa-info-circle"></i>
+                    <span>Giới thiệu</span>
+                    <button id="aboutBtn" class="small-btn">Xem</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Memory Modal -->
+    <div id="memoryModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Kỷ niệm đặc biệt</h3>
+                <button id="closeMemoryBtn" class="icon-btn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="milestone" id="milestone100">
+                    <div class="milestone-icon">💯</div>
+                    <div class="milestone-info">
+                        <h4>100 ngày yêu nhau</h4>
+                        <p id="date100">Chưa đến</p>
+                    </div>
+                </div>
+                <div class="milestone" id="milestone365">
+                    <div class="milestone-icon">🎉</div>
+                    <div class="milestone-info">
+                        <h4>1 năm yêu nhau</h4>
+                        <p id="date365">Chưa đến</p>
+                    </div>
+                </div>
+                <div class="milestone" id="milestone1000">
+                    <div class="milestone-icon">🌟</div>
+                    <div class="milestone-info">
+                        <h4>1000 ngày yêu nhau</h4>
+                        <p id="date1000">Chưa đến</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Modal -->
+    <div id="aboutModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Giới thiệu ứng dụng</h3>
+                <button id="closeAboutBtn" class="icon-btn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="about-content">
+                    <h4>Đếm Ngày Yêu ❤️</h4>
+                    <p>Ứng dụng giúp bạn lưu giữ kỷ niệm tình yêu một cách riêng tư và đặc biệt.</p>
+                    
+                    <h5>Tính năng chính:</h5>
+                    <ul>
+                        <li>🔐 Bảo mật bằng passcode</li>
+                        <li>📸 Tải ảnh và đặt tên</li>
+                        <li>📅 Đếm ngày chính xác</li>
+                        <li>💾 Lưu trữ cục bộ</li>
+                        <li>📱 Cài đặt như app native</li>
+                        <li>🔔 Nhắc nhở (tuỳ chọn)</li>
+                    </ul>
+                    
+                    <div class="tech-info">
+                        <p><strong>Công nghệ:</strong> PWA (Progressive Web App)</p>
+                        <p><strong>Lưu trữ:</strong> Local Storage + IndexedDB</p>
+                        <p><strong>Hỗ trợ:</strong> iOS & Android</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>
